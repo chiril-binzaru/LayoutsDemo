@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <!-- ═══ 9 ПОЗИЦИЙ ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="constraint_toXxxOf"
+                    android:backgroundTint="@color/blue" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="Позиции через constraints к родителю" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/blueSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\ncenter"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="mid\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueMid"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <!-- Центр: все 4 стороны к parent -->
+                    <TextView
+                        android:id="@+id/clCenter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="center"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/blue"
+                        android:padding="12dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueLight"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="mid\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueMid"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\ncenter"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ═══ ЦЕПОЧКА ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="ЦЕПОЧКА"
+                    android:backgroundTint="@color/blue" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="constraintStart_toEndOf — мой старт = конец предыдущего" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/blueSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <TextView
+                        android:id="@+id/box1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="  Box-1  "
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/box2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="  Box-2  "
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueMid"
+                        android:layout_marginStart="@dimen/demo_item_gap"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/box1" />
+
+                    <TextView
+                        android:id="@+id/box3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="  Box-3  "
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textColor="@color/blue"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueLight"
+                        android:layout_marginStart="@dimen/demo_item_gap"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/box2" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ═══ BIAS ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="HORIZONTAL BIAS"
+                    android:backgroundTint="@color/blue" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="bias — смещение между двумя constraints (0.0 → start, 1.0 → end)" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/blueSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bias = 0.0"
+                        android:padding="8dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/blue"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueLight"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bias = 0.5"
+                        android:padding="8dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blueMid"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bias = 1.0"
+                        android:padding="8dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/blue"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="1.0" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View android:layout_width="match_parent" android:layout_height="8dp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <!-- ═══ ConstraintLayout → LinearLayout ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="Constraint → Linear"
+                    android:backgroundTint="@color/amber" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="ConstraintLayout делит экран, внутри — LinearLayout-панели" />
+
+                <!-- Контейнер: ConstraintLayout разбивает на 2 панели -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/amberSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <!-- Левая панель: вертикальный LinearLayout -->
+                    <LinearLayout
+                        android:id="@+id/leftPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amber"
+                        android:padding="8dp"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/rightPanel"
+                        app:layout_constraintHorizontal_weight="4">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Левая"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="(LinearLayout\nvertical)"
+                            android:textColor="@color/amberLight"
+                            android:textSize="10sp"
+                            android:gravity="center" />
+                    </LinearLayout>
+
+                    <!-- Правая панель: горизонтальный LinearLayout -->
+                    <LinearLayout
+                        android:id="@+id/rightPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amberMid"
+                        android:padding="8dp"
+                        android:layout_marginStart="@dimen/demo_item_gap"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/leftPanel"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_weight="6">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="A"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textColor="@color/amber"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="B"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textColor="@color/amber"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ═══ LinearLayout → ConstraintLayout ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="Linear → Constraint"
+                    android:backgroundTint="@color/amber" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="LinearLayout — каркас страницы (шапка + тело)" />
+
+                <!-- LinearLayout как скелет: заголовок + тело -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/amberSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <!-- Шапка: часть LinearLayout -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:text="Заголовок (LinearLayout)"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amber" />
+
+                    <!-- Тело: ConstraintLayout располагает кнопки -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="70dp"
+                        android:layout_marginTop="@dimen/demo_item_gap"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amberLight">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Кнопка 1"
+                            android:padding="10dp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/bg_item_round"
+                            android:backgroundTint="@color/amberMid"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:layout_marginStart="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Кнопка 2"
+                            android:padding="10dp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/bg_item_round"
+                            android:backgroundTint="@color/amber"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            android:layout_marginEnd="8dp" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ═══ RelativeLayout → LinearLayout ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="Relative → Linear"
+                    android:backgroundTint="@color/amber" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="RelativeLayout располагает LinearLayout-панели по краям" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="110dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/amberSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <!-- Левый: вертикальный список -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amberMid"
+                        android:padding="10dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="• Пункт 1"
+                            android:textColor="@color/amber"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="• Пункт 2"
+                            android:textColor="@color/amber"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="• Пункт 3"
+                            android:textColor="@color/amber"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Правый: горизонтальная строка кнопок -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/amber"
+                        android:padding="10dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="  Ок  "
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Отмена"
+                            android:textColor="@color/amberLight"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View android:layout_width="match_parent" android:layout_height="8dp" />
+    </LinearLayout>
+</ScrollView>

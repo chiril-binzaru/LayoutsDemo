@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding">16dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_margin">12dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="demo_block_radius">12dp</dimen>
+    <dimen name="demo_block_padding">8dp</dimen>
+    <dimen name="demo_item_radius">8dp</dimen>
+    <dimen name="demo_row_height">52dp</dimen>
+    <dimen name="demo_item_gap">4dp</dimen>
+    <dimen name="tag_radius">100dp</dimen>
+</resources>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android Layouts</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════  SLIDE 1 — TITLE  ══════════════ -->
+<div class="slide title">
+  <div class="inner">
+    <div class="title-left">
+      <span class="hero-badge">Android · Kotlin · XML</span>
+      <div class="hero-title">Layouts<br>в Android</div>
+      <p class="hero-sub">Как устроена вёрстка интерфейсов:<br>от простого LinearLayout до гибкого ConstraintLayout.</p>
+    </div>
+    <div class="title-right">
+      <div class="layout-card">
+        <div class="layout-card-dot" style="background:#0D9488"></div>
+        <div>
+          <div class="layout-card-name">LinearLayout</div>
+          <div class="layout-card-desc">Элементы в одну линию — горизонтально или вертикально</div>
+        </div>
+      </div>
+      <div class="layout-card">
+        <div class="layout-card-dot" style="background:#7C3AED"></div>
+        <div>
+          <div class="layout-card-name">RelativeLayout</div>
+          <div class="layout-card-desc">Позиционирование относительно родителя или другого View</div>
+        </div>
+      </div>
+      <div class="layout-card">
+        <div class="layout-card-dot" style="background:#1D4ED8"></div>
+        <div>
+          <div class="layout-card-name">ConstraintLayout</div>
+          <div class="layout-card-desc">Ограничения между View — плоская иерархия без вложений</div>
+        </div>
+      </div>
+      <div class="layout-card">
+        <div class="layout-card-dot" style="background:#B45309"></div>
+        <div>
+          <div class="layout-card-name">Комбинации</div>
+          <div class="layout-card-desc">Вложение контейнеров на практике</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:22px;left:52px;display:flex;gap:20px">
+    <span style="font-size:13px;color:rgba(255,255,255,.75)">Борознец Изабель</span>
+    <span style="font-size:13px;color:rgba(255,255,255,.4)">·</span>
+    <span style="font-size:13px;color:rgba(255,255,255,.75)">Бынзару Кирилл</span>
+    <span style="font-size:13px;color:rgba(255,255,255,.4)">·</span>
+    <span style="font-size:13px;color:rgba(255,255,255,.75)">Петков Татьяна</span>
+  </div>
+  <span class="slide-counter">1 / 11</span>
+</div>
+
+<!-- ══════════════  SLIDE 2 — ЧТО ТАКОЕ LAYOUT  ══════════════ -->
+<div class="slide">
+  <div class="bar"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag primary">Введение</span>
+      <h2 class="s-title">Что такое Layout?</h2>
+      <span class="s-num">2 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col">
+        <p>Layout — XML-файл, который описывает <strong>как расположить View на экране</strong>. Каждый экран — это дерево из контейнеров и виджетов.</p>
+        <div class="card">
+          <div class="card-title">Три прохода при отрисовке</div>
+          <ul>
+            <li><strong>Measure pass</strong> — вычисляет размеры всех View <em>(эта презентация: width, height, weight)</em></li>
+            <li><strong>Layout pass</strong> — расставляет по координатам <em>(эта презентация: orientation, constraints, gravity)</em></li>
+            <li><strong>Draw pass</strong> — рисует пиксели на экране <em>(цвета, тени, анимации — не рассматриваем)</em></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Единицы измерения</div>
+          <ul>
+            <li><code>dp</code> (device-independent pixels) — для размеров и отступов</li>
+            <li><code>sp</code> (scale-independent pixels) — для размера текста. Учитывает и плотность экрана, и пользовательский размер шрифта из настроек системы</li>
+            <li><code>px</code> — физические пиксели, использовать не рекомендуется</li>
+          </ul>
+        </div>
+        <div class="info"><strong>layout_width / layout_height</strong> — два обязательных атрибута у любого View: <code>match_parent</code>, <code>wrap_content</code> или конкретный размер в <code>dp</code>.</div>
+      </div>
+      <div class="col">
+        <p class="muted">Подключение layout в Activity:</p>
+<pre><code><span class="cm">// MainActivity.kt</span>
+<span class="kw">override fun</span> onCreate(savedInstanceState: Bundle?) {
+    <span class="kw">super</span>.onCreate(savedInstanceState)
+    setContentView(<span class="vl">R.layout.activity_main</span>)
+}</code></pre>
+        <p class="muted" style="margin-top:4px">Структура XML-файла:</p>
+<pre><code><span class="cm">&lt;!-- res/layout/activity_main.xml --&gt;</span>
+<span class="kw">&lt;LinearLayout</span>
+    <span class="at">android:layout_width</span>=<span class="vl">"match_parent"</span>
+    <span class="at">android:layout_height</span>=<span class="vl">"match_parent"</span>
+    <span class="at">android:orientation</span>=<span class="vl">"vertical"</span><span class="kw">&gt;</span>
+
+    <span class="kw">&lt;FrameLayout&gt;</span>
+        <span class="kw">&lt;include </span><span class="at">layout</span>=<span class="vl">"@layout/tab_linear"</span> </span><span class="kw">/&gt;</span>
+        <span class="kw">&lt;include </span><span class="at">layout</span>=<span class="vl">"@layout/tab_relative"</span> </span><span class="kw">/&gt;</span>
+        <span class="kw">&lt;include </span><span class="at">layout</span>=<span class="vl">"@layout/tab_constraint"</span> </span><span class="kw">/&gt;</span>
+        <span class="kw">&lt;include </span><span class="at">layout</span>=<span class="vl">"@layout/tab_combinations"</span> </span><span class="kw">/&gt;</span>
+    <span class="kw">&lt;/FrameLayout&gt;</span>
+
+<span class="kw">&lt;/LinearLayout&gt;</span></code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 3 — LINEARLAYOUT ОРИЕНТАЦИЯ  ══════════════ -->
+<div class="slide">
+  <div class="bar teal"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag teal">LinearLayout</span>
+      <h2 class="s-title">Линейный layout — ориентация</h2>
+      <span class="s-num">3 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <p>Раскладывает дочерние View <strong>в одну линию</strong>. Направление задаётся атрибутом <code>android:orientation</code>.</p>
+        <div class="card">
+          <div class="card-title">orientation="horizontal"</div>
+          <p>Элементы идут слева направо.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">orientation="vertical"</div>
+          <p>Элементы идут сверху вниз.</p>
+        </div>
+<pre><code><span class="kw">&lt;LinearLayout</span>
+    <span class="at">android:orientation</span>=<span class="vl">"horizontal"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:layout_weight</span>=<span class="vl">"1"</span> <span class="at">android:text</span>=<span class="vl">"Лево"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:text</span>=<span class="vl">"← weight=1 →"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:text</span>=<span class="vl">"Право"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;/LinearLayout&gt;</span>
+
+<span class="kw">&lt;LinearLayout</span>
+    <span class="at">android:orientation</span>=<span class="vl">"vertical"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:text</span>=<span class="vl">"Верх"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:text</span>=<span class="vl">"Середина"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">android:text</span>=<span class="vl">"Низ"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;/LinearLayout&gt;</span></code></pre>
+        <div class="tip">Для простых списков, строк «иконка + текст», каркаса страницы.</div>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/linear-orientation.png"
+               alt="Карточка ГОРИЗОНТАЛЬНЫЙ: блоки Лево / ← weight=1 → / Право в одну строку. Карточка ВЕРТИКАЛЬНЫЙ: блоки Верх / Середина / Низ столбиком"
+               onerror="this.style.display='none'" />
+          <span>screenshots/linear-orientation.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 4 — LINEARLAYOUT WEIGHT & GRAVITY  ══════════════ -->
+<div class="slide">
+  <div class="bar teal"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag teal">LinearLayout</span>
+      <h2 class="s-title">layout_weight и gravity</h2>
+      <span class="s-num">4 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <div class="card">
+          <div class="card-title">layout_weight — пропорциональное деление</div>
+          <p><code>layout_width="0dp"</code> + <code>layout_weight</code> — View занимает пропорциональную долю.</p>
+        </div>
+<pre><code><span class="cm">&lt;!-- Три колонки 1:2:1 --&gt;</span>
+<span class="kw">&lt;LinearLayout</span> <span class="at">orientation</span>=<span class="vl">"horizontal"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_width</span>=<span class="vl">"0dp"</span> <span class="at">layout_weight</span>=<span class="vl">"1"</span> <span class="at">text</span>=<span class="vl">"w=1"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_width</span>=<span class="vl">"0dp"</span>
+               <span class="at">layout_weight</span>=<span class="vl">"2"</span> <span class="at">text</span>=<span class="vl">"w=2 (шире)"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_width</span>=<span class="vl">"0dp"</span>
+               <span class="at">layout_weight</span>=<span class="vl">"1"</span> <span class="at">text</span>=<span class="vl">"w=1"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;/LinearLayout&gt;</span></code></pre>
+        <div class="card">
+          <div class="card-title">gravity</div>
+          <p><code>android:gravity</code> — выравнивание содержимого внутри View.<br>
+          Значения: <code>start</code>, <code>end</code>, <code>top</code>, <code>bottom</code>,
+          <code>center_horizontal</code>, <code>center_vertical</code>,
+          <code>center</code> (= оба сразу) — и комбинации через <code>|</code></p>
+        </div>
+        <pre><code><span class="cm">&lt;!-- Gravity --&gt;</span>
+<span class="kw">&lt;LinearLayout</span> <span class="at">orientation</span>=<span class="vl">"vertical"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">gravity</span>=<span class="vl">"start|center_vertical"</span> <span class="at">text</span>=<span class="vl">"gravity=start"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">gravity</span>=<span class="vl">"center"</span> <span class="at">text</span>=<span class="vl">"gravity=center"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">gravity</span>=<span class="vl">"end|center_vertical"</span> <span class="at">text</span>=<span class="vl">"gravity=end"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;/LinearLayout&gt;</span></code></pre>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/linear-weight-gravity.png"
+               alt="Карточка LAYOUT_WEIGHT: строки 1:1:1 (три равные части) и 1:2:1 (средняя шире). Карточка GRAVITY: три строки с текстом прижатым к start / center / end"
+               onerror="this.style.display='none'" />
+          <span>screenshots/linear-weight-gravity.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 5 — RELATIVELAYOUT К РОДИТЕЛЮ  ══════════════ -->
+<div class="slide">
+  <div class="bar violet"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag violet">RelativeLayout</span>
+      <h2 class="s-title">Позиции относительно родителя</h2>
+      <span class="s-num">5 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <p>Элементы позиционируются через атрибуты <code>layout_alignParent*</code> и <code>layout_center*</code>.</p>
+        <div class="card">
+          <div class="card-title">Атрибуты позиционирования</div>
+          <ul>
+            <li><code>layout_alignParentTop</code></li>
+            <li><code>layout_alignParentBottom</code></li>
+            <li><code>layout_alignParentStart</code></li>
+            <li><code>layout_alignParentEnd</code></li>
+            <li><code>layout_centerHorizontal</code></li>
+            <li><code>layout_centerVertical</code></li>
+            <li><code>layout_centerInParent</code></li>
+          </ul>
+        </div>
+<pre><code><span class="kw">&lt;TextView</span>
+    <span class="at">android:layout_alignParentTop</span>=<span class="vl">"true"</span>
+    <span class="at">android:layout_alignParentStart</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"top start"</span> <span class="kw">/&gt;</span>
+
+<span class="kw">&lt;TextView</span>
+    <span class="at">android:layout_centerInParent</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"center"</span> <span class="kw">/&gt;</span>
+
+<span class="kw">&lt;TextView</span>
+    <span class="at">android:layout_alignParentBottom</span>=<span class="vl">"true"</span>
+    <span class="at">android:layout_alignParentEnd</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"bot end"</span> <span class="kw">/&gt;</span></code></pre>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/relative-alignparent.png"
+               alt="Карточка alignParent: 9 цветных блоков расставлены по сетке 3×3 — top-start, top-center, top-end, mid-start, center, mid-end, bot-start, bot-center, bot-end"
+               onerror="this.style.display='none'" />
+          <span>screenshots/relative-alignparent.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 6 — RELATIVELAYOUT К VIEW  ══════════════ -->
+<div class="slide">
+  <div class="bar violet"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag violet">RelativeLayout</span>
+      <h2 class="s-title">Позиции относительно другого View</h2>
+      <span class="s-num">6 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <p>Один View — <strong>якорь</strong> (задаём ему <code>android:id</code>). Остальные указывают, где им стоять относительно него.</p>
+        <div class="card">
+          <div class="card-title">Атрибуты</div>
+          <ul>
+            <li><code>layout_above</code> / <code>layout_below</code></li>
+            <li><code>layout_toStartOf</code> / <code>layout_toEndOf</code></li>
+            <li><code>layout_alignTop</code> / <code>layout_alignBottom</code></li>
+          </ul>
+        </div>
+<pre><code><span class="kw">&lt;TextView</span>
+    <span class="at">android:id</span>=<span class="vl">"@+id/anchor"</span>
+    <span class="at">android:layout_centerInParent</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"Якорь"</span> <span class="kw">/&gt;</span>
+
+<span class="kw">&lt;TextView</span>
+    <span class="at">android:layout_above</span>=<span class="vl">"@id/anchor"</span>
+    <span class="at">android:layout_centerHorizontal</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"above"</span> <span class="kw">/&gt;</span>
+
+<span class="kw">&lt;TextView</span>
+    <span class="at">android:layout_toEndOf</span>=<span class="vl">"@id/anchor"</span>
+    <span class="at">android:layout_centerVertical</span>=<span class="vl">"true"</span>
+    <span class="at">android:text</span>=<span class="vl">"toEnd"</span> <span class="kw">/&gt;</span></code></pre>
+        <div class="warn">Для сложных экранов уступает ConstraintLayout — труднее читать при большом числе зависимостей.</div>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/relative-anchor.png"
+               alt="Карточка ОТНОСИТЕЛЬНО VIEW: блок Якорь в центре, вокруг него четыре блока — above сверху, below снизу, toStart слева, toEnd справа"
+               onerror="this.style.display='none'" />
+          <span>screenshots/relative-anchor.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 7 — CONSTRAINTLAYOUT ОСНОВЫ  ══════════════ -->
+<div class="slide">
+  <div class="bar blue"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag blue">ConstraintLayout</span>
+      <h2 class="s-title">Ограничения (constraints)</h2>
+      <span class="s-num">7 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <p>Каждый constraint — «связь» между двумя сторонами двух View. Нужно минимум по одному с каждой стороны (горизонталь + вертикаль).</p>
+        <div class="tip">Формат: <code>constraint<em>СТОРОНА</em>_to<em>СТОРОНА</em>Of</code>.<br>Например: <code>constraintTop_toBottomOf</code> — мой верх = низ другого View.</div>
+        <div class="card">
+          <div class="card-title">Отличие от RelativeLayout</div>
+          <ul>
+            <li><strong>RelativeLayout</strong> — булевый флаг: либо прикреплён к родителю, либо нет</li>
+            <li><strong>ConstraintLayout</strong> — явное соединение сторон, одинаково работает с parent и с любым другим View</li>
+            <li>Два противоположных constraint сразу дают центрирование и bias — в RelativeLayout такого нет</li>
+          </ul>
+        </div>
+<pre><code><span class="cm">&lt;!-- Центрирование --&gt;</span>
+<span class="kw">&lt;TextView</span>
+    <span class="at">app:layout_constraintTop_toTopOf</span>=<span class="vl">"parent"</span>
+    <span class="at">app:layout_constraintBottom_toBottomOf</span>=<span class="vl">"parent"</span>
+    <span class="at">app:layout_constraintStart_toStartOf</span>=<span class="vl">"parent"</span>
+    <span class="at">app:layout_constraintEnd_toEndOf</span>=<span class="vl">"parent"</span>
+    <span class="at">android:text</span>=<span class="vl">"center"</span> <span class="kw">/&gt;</span>
+
+<span class="cm">&lt;!-- Правый нижний угол --&gt;</span>
+<span class="kw">&lt;TextView</span>
+    <span class="at">app:layout_constraintBottom_toBottomOf</span>=<span class="vl">"parent"</span>
+    <span class="at">app:layout_constraintEnd_toEndOf</span>=<span class="vl">"parent"</span>
+    <span class="at">android:text</span>=<span class="vl">"bot end"</span> <span class="kw">/&gt;</span></code></pre>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/constraint-positions.png"
+               alt="Карточка constraint_toXxxOf: 9 цветных блоков расставлены по углам и сторонам через constraints к parent — top-start, top-center, top-end, mid-start, center, mid-end, bot-start, bot-center, bot-end"
+               onerror="this.style.display='none'" />
+          <span>screenshots/constraint-positions.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 8 — CHAINS & BIAS  ══════════════ -->
+<div class="slide">
+  <div class="bar blue"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag blue">ConstraintLayout</span>
+      <h2 class="s-title">Цепочки (chains) и bias</h2>
+      <span class="s-num">8 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <div class="card">
+          <div class="card-title">Цепочка</div>
+          <p>Группа View, связанных constraints в <em>обе стороны</em>. Первый задаёт стиль: <code>spread</code>, <code>spread_inside</code>, <code>packed</code>.</p>
+        </div>
+<pre><code><span class="kw">&lt;TextView</span> <span class="at">android:id</span>=<span class="vl">"@+id/box1"</span>
+    <span class="at">app:layout_constraintStart_toStartOf</span>=<span class="vl">"parent"</span>
+    <span class="at">app:layout_constraintEnd_toStartOf</span>=<span class="vl">"@id/box2"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;TextView</span> <span class="at">android:id</span>=<span class="vl">"@+id/box2"</span>
+    <span class="at">app:layout_constraintStart_toEndOf</span>=<span class="vl">"@id/box1"</span>
+    <span class="at">app:layout_constraintEnd_toStartOf</span>=<span class="vl">"@id/box3"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;TextView</span> <span class="at">android:id</span>=<span class="vl">"@+id/box3"</span>
+    <span class="at">app:layout_constraintStart_toEndOf</span>=<span class="vl">"@id/box2"</span>
+    <span class="at">app:layout_constraintEnd_toEndOf</span>=<span class="vl">"parent"</span> <span class="kw">/&gt;</span></code></pre>
+        <div class="card">
+          <div class="card-title">Bias</div>
+          <p>Сдвиг View между двумя constraints. Диапазон 0.0–1.0, по умолчанию 0.5 (центр).</p>
+        </div>
+<pre><code><span class="cm">&lt;!-- Bias --&gt;</span>
+<span class="kw">&lt;LinearLayout</span> <span class="at">orientation</span>=<span class="vl">"vertical"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_constraintHorizontal_bias</span>=<span class="vl">"0.0"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_constraintHorizontal_bias</span>=<span class="vl">"0.5"</span> <span class="kw">/&gt;</span>
+    <span class="kw">&lt;TextView</span> <span class="at">layout_constraintHorizontal_bias</span>=<span class="vl">"1.0"</span> <span class="kw">/&gt;</span>
+<span class="kw">&lt;/LinearLayout&gt;</span></code></pre>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="width:240px; height:160px; position:relative; overflow:hidden; align-self:center; margin:auto">
+          <img src="screenshots/constraint-chains-bias.png"
+               alt="Карточка ЦЕПОЧКА: блоки Box-1, Box-2, Box-3 в ряд слева направо. Карточка HORIZONTAL BIAS: три блока — bias=0.0 прижат влево, bias=0.5 по центру, bias=1.0 прижат вправо"
+               onerror="this.style.display='none'"
+               style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain;" />
+          <span>screenshots/constraint-chains-bias.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 9 — КОМБИНАЦИИ  ══════════════ -->
+<div class="slide">
+  <div class="bar amber"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag amber">Комбинации</span>
+      <h2 class="s-title">Layouts внутри layouts</h2>
+      <span class="s-num">9 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col col-narrow">
+        <p>Реальные экраны всегда сочетают несколько типов. Один решает структуру, другой — детали блока.</p>
+        <div class="card">
+          <div class="card-title">ConstraintLayout → LinearLayout</div>
+          <p>Constraint делит экран на панели с весами, внутри каждой — LinearLayout.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">LinearLayout → ConstraintLayout</div>
+          <p>LinearLayout — вертикальный каркас (шапка + тело). Внутри тела — ConstraintLayout для точного позиционирования.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">RelativeLayout → LinearLayout</div>
+          <p>RelativeLayout прикрепляет LinearLayout-панели к противоположным краям.</p>
+        </div>
+        <div class="info">Каждый лишний контейнер — дополнительный measure pass. Вкладывайте осознанно.</div>
+      </div>
+      <div class="col">
+        <div class="screenshot" style="flex:1">
+          <img src="screenshots/tab-combinations.png"
+               alt="Вкладка Комбинации: три карточки — Constraint→Linear (две панели), Linear→Constraint (шапка + кнопки), Relative→Linear (список слева, кнопки справа)"
+               onerror="this.style.display='none'" />
+          <span>screenshots/tab-combinations.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 10 — КОГДА ЧТО  ══════════════ -->
+<div class="slide">
+  <div class="bar gradient"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag primary">Сравнение</span>
+      <h2 class="s-title">Когда какой layout использовать</h2>
+      <span class="s-num">10 / 11</span>
+    </div>
+    <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34%">Задача</th>
+            <th style="width:22%">LinearLayout</th>
+            <th style="width:22%">RelativeLayout</th>
+            <th style="width:22%">ConstraintLayout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Список элементов в одну линию</td>
+            <td class="yes">✓ идеально</td>
+            <td class="no">—</td>
+            <td class="mid">можно</td>
+          </tr>
+          <tr>
+            <td>Пропорциональное деление (1:2:1)</td>
+            <td class="yes">✓ weight</td>
+            <td class="no">—</td>
+            <td class="yes">✓ chains + weight</td>
+          </tr>
+          <tr>
+            <td>Прикрепить элемент к углу / краю</td>
+            <td class="no">—</td>
+            <td class="yes">✓ alignParent</td>
+            <td class="yes">✓ constraint to parent</td>
+          </tr>
+          <tr>
+            <td>Позиция относительно другого View</td>
+            <td class="no">—</td>
+            <td class="yes">✓ above/toEndOf</td>
+            <td class="yes">✓ constraint to view</td>
+          </tr>
+          <tr>
+            <td>Сложный экран, много элементов</td>
+            <td class="no">плохо (вложенность)</td>
+            <td class="mid">сложно читать</td>
+            <td class="yes">✓ лучший выбор</td>
+          </tr>
+          <tr>
+            <td>Каркас (шапка + контент + футер)</td>
+            <td class="yes">✓ vertical + weight</td>
+            <td class="no">—</td>
+            <td class="mid">можно</td>
+          </tr>
+          <tr>
+            <td>Производительность (плоская иерархия)</td>
+            <td class="no">↓ при вложении</td>
+            <td class="mid">средняя</td>
+            <td class="yes">↑ оптимальная</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info">
+        <strong>Типичный паттерн реального экрана:</strong>
+        LinearLayout (вертикальный каркас) → ScrollView (weight=1) → ConstraintLayout (содержимое).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════  SLIDE 11 — ИТОГ  ══════════════ -->
+<div class="slide">
+  <div class="bar gradient"></div>
+  <div class="inner">
+    <div class="s-head">
+      <span class="tag primary">Итог</span>
+      <h2 class="s-title">Ключевые правила</h2>
+      <span class="s-num">11 / 11</span>
+    </div>
+    <div class="body">
+      <div class="col">
+        <div class="card">
+          <div class="card-title">LinearLayout</div>
+          <ul>
+            <li>Для простых последовательностей элементов</li>
+            <li><code>weight</code> + <code>layout_width="0dp"</code> — пропорциональное деление</li>
+            <li>Не вкладывайте глубоко — дорого для рендера</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">RelativeLayout</div>
+          <ul>
+            <li>Хорош для закрепления элементов по краям</li>
+            <li>Избегайте циклических зависимостей через ID</li>
+            <li>Для сложных экранов уступает ConstraintLayout</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">ConstraintLayout</div>
+          <ul>
+            <li>Де-факто стандарт для новых экранов</li>
+            <li>Плоская иерархия = быстрая отрисовка</li>
+            <li>Chains и bias решают большинство задач без вложений</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="flex:1">
+          <div class="card-title">Золотые правила</div>
+          <ol style="margin-top:6px">
+            <li>Минимальная вложенность — каждый лишний контейнер добавляет measure pass</li>
+            <li style="margin-top:8px">Только <code>dp</code> и <code>sp</code> — никогда <code>px</code></li>
+            <li style="margin-top:8px">Любой экран = дерево View; думайте структурно, сверху вниз</li>
+            <li style="margin-top:8px">Комбинируйте типы там, где это оправдано задачей</li>
+            <li style="margin-top:8px">ConstraintLayout по умолчанию, LinearLayout — для каркаса</li>
+          </ol>
+        </div>
+        <div class="tip">Изучили теорию? Откройте LayoutsDemo и посмотрите, как каждый паттерн выглядит в рантайме.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

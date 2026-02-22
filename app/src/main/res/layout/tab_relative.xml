@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <!-- ═══ 9 ПОЗИЦИЙ ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="alignParent..."
+                    android:backgroundTint="@color/violet" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="Позиции относительно родителя" />
+
+                <!-- Схема 9 позиций -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/violetSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentStart="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\ncenter"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentTop="true"
+                        android:layout_centerHorizontal="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="top\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="mid\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetMid"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="center"
+                        android:gravity="center"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/violet"
+                        android:padding="10dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetLight"
+                        android:layout_centerInParent="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="mid\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetMid"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\nstart"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\ncenter"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerHorizontal="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="bot\nend"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:padding="8dp"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ═══ ОТНОСИТЕЛЬНО VIEW ═══ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DemoCard">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/DemoTag"
+                    android:text="ОТНОСИТЕЛЬНО VIEW"
+                    android:backgroundTint="@color/violet" />
+
+                <TextView
+                    style="@style/DemoSubLabel"
+                    android:text="above / below / toStartOf / toEndOf — позиция относительно другого View" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"
+                    android:background="@drawable/bg_demo_block"
+                    android:backgroundTint="@color/violetSurface"
+                    android:padding="@dimen/demo_block_padding">
+
+                    <TextView
+                        android:id="@+id/anchor"
+                        android:layout_width="80dp"
+                        android:layout_height="44dp"
+                        android:text="Якорь"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violet"
+                        android:layout_centerInParent="true" />
+
+                    <TextView
+                        android:layout_width="80dp"
+                        android:layout_height="wrap_content"
+                        android:text="above"
+                        android:gravity="center"
+                        android:padding="6dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/violet"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetLight"
+                        android:layout_above="@id/anchor"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="80dp"
+                        android:layout_height="wrap_content"
+                        android:text="below"
+                        android:gravity="center"
+                        android:padding="6dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/violet"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetLight"
+                        android:layout_below="@id/anchor"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="toEnd"
+                        android:gravity="center"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/violet"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetLight"
+                        android:layout_toEndOf="@id/anchor"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="toStart"
+                        android:gravity="center"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/violet"
+                        android:background="@drawable/bg_item_round"
+                        android:backgroundTint="@color/violetLight"
+                        android:layout_toStartOf="@id/anchor"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="4dp" />
+                </RelativeLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View android:layout_width="match_parent" android:layout_height="8dp" />
+    </LinearLayout>
+</ScrollView>
